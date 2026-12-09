@@ -68,3 +68,8 @@ button {
   height: 150px;
   object-fit: cover;
 }
+
+
+.delete-btn {
+  background-color: darkred;
+}

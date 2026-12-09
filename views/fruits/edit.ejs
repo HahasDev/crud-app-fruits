@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+      <%- include('../partials/nav.ejs') %>
+
+      <h1>Edit a Fruit</h1>
+
+      <form action="/fruits/<%= foundFruit._id %>?_method=PUT" method="POST">
+        <label for="name">Fruit Name:</label>
+        <input type="text" name="name" id="name" value="<%= foundFruit.name%>">
+
+        <label for="image">Image URL:</label>
+        <input type="url" name="image" id="image" value="<%= foundFruit.image%>">
+        
+        <div>
+            <% if (foundFruit.isReadyToEat === true) { %>
+                <input type="checkbox" name="isReadyToEat" id="is-ready" checked>
+            <% } else { %>
+                <input type="checkbox" name="isReadyToEat" id="is-ready">
+            <% } %>
+            <label for="is-ready">Ready to eat?</label>
+        </div>
+
+    <button type="submit">Edit Fruit</button>
+</form>
+</body>
+</html>
+
