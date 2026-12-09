@@ -9,14 +9,21 @@
 <body>
   <%- include('../partials/nav.ejs') %>
   <h1>All Fruits</h1>
+<% if (fruits.length === 0) { %>
+  <p>No fruits yet. <a href="/fruits/new">Add your first fruit!</a></p>
+<% } %>
 
-  <div class="fruit-grid">
-    <% fruits.forEach((fruit) => { %>
-      <article class="fruit-card">
-        <img src="<%= fruit.image %>" alt="<%= fruit.name %>">
-        <h2><%= fruit.name %></h2>
-      </article>
-    <% }) %>
-  </div>
+<div class="fruit-grid">
+        <% fruits.forEach((fruit) => { %>
+            <a href="/fruits/<%= fruit._id %>">
+                <article class="fruit-card">
+                    <img src="<%= fruit.image %>" alt="<%= fruit.name %>">
+                    <h2><%= fruit.name %></h2>
+                    <p><%= fruit._id %></p>
+                </article>
+            </a>
+        <% }) %>
+    </div>
+    
 </body>
 </html>
